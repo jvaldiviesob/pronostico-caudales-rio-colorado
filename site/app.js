@@ -22,10 +22,10 @@ function drawChart(rows) {
   const x0 = margin.left, x1 = w - margin.right, y0 = margin.top, y1 = h - margin.bottom;
   const q = rows.map(row => Number(row.discharge_m3s) || 0);
   const p = rows.map(row => Number(row.precipitation_mm) || 0);
-  const qMax = Math.max(1, ...q) * 1.15;
+  const qLo = Math.min(...q), qHi = Math.max(...q), qSpan = Math.max(qHi - qLo, 0.5), qMin = Math.max(0, qLo - qSpan * 0.25), qMax = qHi + qSpan * 0.25;
   const pMax = Math.max(1, ...p) * 1.2;
   const x = i => x0 + (rows.length < 2 ? 0 : i / (rows.length - 1)) * (x1 - x0);
-  const yq = value => y1 - (value / qMax) * (y1 - y0);
+  const yq = value => y1 - ((value - qMin) / (qMax - qMin)) * (y1 - y0);
   const yp = value => y0 + (value / pMax) * (y1 - y0) * 0.46;
 
   ctx.clearRect(0, 0, w, h);
@@ -36,7 +36,7 @@ function drawChart(rows) {
     ctx.strokeStyle = "#e9eee8"; ctx.lineWidth = 1;
     ctx.beginPath(); ctx.moveTo(x0, yy); ctx.lineTo(x1, yy); ctx.stroke();
     ctx.fillStyle = "#78877f"; ctx.textAlign = "right";
-    ctx.fillText(number(qMax * (1 - tick / 4), 0), x0 - 9, yy);
+    ctx.fillText(number(qMax - tick / 4 * (qMax - qMin), 1), x0 - 9, yy);
   }
   ctx.fillStyle = "#91a29a"; ctx.textAlign = "left";
   for (let tick = 0; tick <= 2; tick++) {
