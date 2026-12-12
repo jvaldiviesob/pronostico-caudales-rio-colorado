@@ -1,0 +1,13 @@
+{
+  "name": "Subcuenca Río Colorado–Maipo",
+  "forecast_hours": 24,
+  "basin_area_km2": 500.0,
+  "curve_number": 75.0,
+  "initial_baseflow_m3s": 10.0,
+  "routing_lag_hours": 4.0,
+  "routing_base_hours": 12.0,
+  "rainfall_points": [
+    {"name": "Colorado antes de la confluencia con el Maipo", "latitude": -33.5874634, "longitude": -70.3643570},
+    {"name": "Colorado–Olivares", "latitude": -33.4947129, "longitude": -70.1409912}
+  ]
+}
