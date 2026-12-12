@@ -1,0 +1,6 @@
+{
+  "status": "pending",
+  "message": "El primer pronóstico se generará al ejecutar el flujo programado de GitHub Actions.",
+  "model": "prototipo conceptual lluvia–escorrentía; no calibrado",
+  "forecast": []
+}

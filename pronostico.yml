@@ -1,0 +1,42 @@
+name: Actualizar pronóstico y publicar sitio
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 */6 * * *"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  forecast-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Obtener código
+        uses: actions/checkout@v6
+      - name: Preparar Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Generar pronóstico de caudal con forzantes GFS
+        run: python scripts/build_forecast.py --output site/data/forecast.json
+      - name: Preparar GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Cargar sitio estático
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+      - name: Publicar GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2f5ef">
+  <meta name="description" content="Pronóstico indicativo de caudales y precipitación para la subcuenca del Río Colorado–Maipo.">
+  <title>Caudal Colorado | Pronóstico de cuenca</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Caudal Colorado, inicio">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M5 26c7-9 10 8 17-1s8-5 13-11M6 33c5-5 9 3 15-1s9-6 14-7"/></svg></span>
+      <span>CUENCA<span class="brand-light"> / CAUDAL</span></span>
+    </a>
+    <div class="top-meta"><span class="live-dot"></span><span id="top-status">Cargando datos</span><span class="top-divider"></span><span>RÍO COLORADO · CHILE</span></div>
+  </header>
+
+  <main>
+    <section class="intro">
+      <div class="intro-copy">
+        <p class="eyebrow">MONITOREO HIDROLÓGICO · CORDILLERA DE LOS ANDES</p>
+        <h1>El pulso del<br><em>Río Colorado.</em></h1>
+        <p class="lede">Pronóstico horario de caudal en la subcuenca, estimado a partir de precipitación GFS y un modelo lluvia–escorrentía.</p>
+        <div class="control-point"><span class="point-icon">◎</span><span><b>Punto de control</b><br>Colorado antes de la confluencia con el Maipo</span></div>
+      </div>
+      <div class="intro-art" aria-hidden="true">
+        <div class="contour contour-one"></div><div class="contour contour-two"></div><div class="contour contour-three"></div>
+        <svg class="river-art" viewBox="0 0 520 390" preserveAspectRatio="xMidYMid meet"><path class="river-shadow" d="M90 22c56 52 52 74 98 98s-4 59 42 86 13 62 62 76 53 47 137 86"/><path class="river-line" d="M90 22c56 52 52 74 98 98s-4 59 42 86 13 62 62 76 53 47 137 86"/><circle cx="90" cy="22" r="6"/><circle cx="429" cy="368" r="8"/></svg>
+        <div class="art-label label-source">CABECERA<br><b>CORDILLERA</b></div><div class="art-label label-gauge">ESTACIÓN<br><b>COLORADO</b></div>
+        <span class="art-coord">33°35′S<br>70°22′O</span>
+      </div>
+    </section>
+
+    <section class="forecast-section" aria-labelledby="forecast-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">VENTANA DE PRONÓSTICO · 24 HORAS</p><h2 id="forecast-title">Caudal y precipitación</h2></div>
+        <div class="updated"><span class="updated-label">ÚLTIMA ACTUALIZACIÓN</span><span id="updated-at">—</span></div>
+      </div>
+
+      <div class="metrics" aria-live="polite">
+        <article class="metric-card metric-primary"><div class="metric-label">CAUDAL MÁXIMO ESTIMADO <span class="info-dot" title="Estimación indicativa, no calibrada">i</span></div><div class="metric-value"><span id="peak-q">—</span><small>m³/s</small></div><div class="metric-foot" id="peak-time">Pico dentro de la ventana</div><span class="metric-watermark">Q</span></article>
+        <article class="metric-card"><div class="metric-label">LLUVIA ACUMULADA</div><div class="metric-value"><span id="rain-total">—</span><small>mm</small></div><div class="metric-foot">Promedio de puntos de cuenca · GFS</div><span class="rain-glyph" aria-hidden="true">⌁</span></article>
+        <article class="metric-card"><div class="metric-label">HORIZONTE</div><div class="metric-value"><span>24</span><small>h</small></div><div class="metric-foot" id="valid-period">Desde la hora actual</div><span class="horizon-glyph" aria-hidden="true">↗</span></article>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-top"><div><h3>Hidrograma previsto</h3><p>La lluvia se muestra invertida para comparar su paso con la respuesta de caudal.</p></div><div class="legend"><span><i class="legend-line"></i>Caudal estimado</span><span><i class="legend-rain"></i>Precipitación GFS</span></div></div>
+        <div class="chart-wrap"><canvas id="hydro-chart" role="img" aria-label="Gráfico horario de caudal estimado y precipitación pronosticada"></canvas><div id="chart-empty" class="chart-empty" hidden>El primer pronóstico aparecerá cuando se ejecute GitHub Actions.</div></div>
+        <div class="chart-foot"><span>CAUDAL <b>m³/s</b></span><span>TIEMPO LOCAL · AMÉRICA/SANTIAGO</span><span>PRECIPITACIÓN <b>mm/h</b></span></div>
+      </div>
+    </section>
+
+    <section class="details-grid">
+      <article class="details-card"><p class="eyebrow">CÓMO SE ESTIMA</p><h3>De la lluvia al caudal</h3><p>La precipitación horaria de GFS se promedia en dos puntos de la cuenca y se transforma en escorrentía efectiva con el método SCS-CN. Un hidrograma triangular representa el tránsito hacia el punto de control.</p><div class="method-tags"><span>GFS</span><span>SCS-CN</span><span>ENRUTAMIENTO CONCEPTUAL</span></div></article>
+      <article class="details-card assumptions"><p class="eyebrow">PARÁMETROS INICIALES</p><h3>Supuestos del prototipo</h3><dl><div><dt>Caudal base inicial</dt><dd>10 m³/s</dd></div><div><dt>Área de cuenca</dt><dd>500 km²</dd></div><div><dt>Número de curva</dt><dd>75</dd></div><div><dt>Tiempo de retardo</dt><dd>4 h</dd></div></dl></article>
+    </section>
+
+    <aside class="notice"><span class="notice-icon">!</span><p><b>Prototipo experimental, no calibrado.</b> No usar para emitir alertas ni tomar decisiones operativas. No representa explícitamente nieve, deshielo, humedad antecedente ni operación de embalses. Los parámetros se deben contrastar con caudales observados y datos locales antes de una aplicación hidrológica.</p></aside>
+  </main>
+
+  <footer><span>PRONÓSTICO DE CUENCA <span class="footer-mark">●</span> RÍO COLORADO–MAIPO</span><span>Tiempo en hora local de Chile · <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Datos meteorológicos: Open-Meteo</a></span></footer>
+</body>
+</html>
