@@ -50,7 +50,7 @@
       </div>
 
       <div class="chart-card">
-        <div class="chart-top"><div><h3>Hidrograma previsto</h3><p>La lluvia se muestra invertida para comparar su paso con la respuesta de caudal.</p></div><div class="legend"><span><i class="legend-line"></i>Caudal estimado</span><span><i class="legend-rain"></i>Precipitación GFS</span></div></div>
+        <div class="chart-top"><div><h3>Hidrograma previsto</h3><p>Caudal sobre baseflow de 10 m³/s; escala vertical ajustada para distinguir el pico. La lluvia se muestra invertida.</p></div><div class="legend"><span><i class="legend-line"></i>Caudal estimado</span><span><i class="legend-rain"></i>Precipitación GFS</span></div></div>
         <div class="chart-wrap"><canvas id="hydro-chart" role="img" aria-label="Gráfico horario de caudal estimado y precipitación pronosticada"></canvas><div id="chart-empty" class="chart-empty" hidden>El primer pronóstico aparecerá cuando se ejecute GitHub Actions.</div></div>
         <div class="chart-foot"><span>CAUDAL <b>m³/s</b></span><span>TIEMPO LOCAL · AMÉRICA/SANTIAGO</span><span>PRECIPITACIÓN <b>mm/h</b></span></div>
       </div>
@@ -58,7 +58,7 @@
 
     <section class="details-grid">
       <article class="details-card"><p class="eyebrow">CÓMO SE ESTIMA</p><h3>De la lluvia al caudal</h3><p>La precipitación horaria de GFS se promedia en dos puntos de la cuenca y se transforma en escorrentía efectiva con el método SCS-CN. Un hidrograma triangular representa el tránsito hacia el punto de control.</p><div class="method-tags"><span>GFS</span><span>SCS-CN</span><span>ENRUTAMIENTO CONCEPTUAL</span></div></article>
-      <article class="details-card assumptions"><p class="eyebrow">PARÁMETROS INICIALES</p><h3>Supuestos del prototipo</h3><dl><div><dt>Caudal base inicial</dt><dd>10 m³/s</dd></div><div><dt>Área de cuenca</dt><dd>500 km²</dd></div><div><dt>Número de curva</dt><dd>75</dd></div><div><dt>Tiempo de retardo</dt><dd>4 h</dd></div></dl></article>
+      <article class="details-card assumptions"><p class="eyebrow">PARÁMETROS INICIALES</p><h3>Supuestos del prototipo</h3><dl><div><dt>Caudal base inicial</dt><dd>10 m³/s</dd></div><div><dt>Área de cuenca</dt><dd>500 km²</dd></div><div><dt>Número de curva</dt><dd>95</dd></div><div><dt>Tiempo de retardo</dt><dd>4 h</dd></div></dl></article>
     </section>
 
     <aside class="notice"><span class="notice-icon">!</span><p><b>Prototipo experimental, no calibrado.</b> No usar para emitir alertas ni tomar decisiones operativas. No representa explícitamente nieve, deshielo, humedad antecedente ni operación de embalses. Los parámetros se deben contrastar con caudales observados y datos locales antes de una aplicación hidrológica.</p></aside>
