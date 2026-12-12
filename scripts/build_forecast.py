@@ -103,11 +103,11 @@ def build_forecast(config: dict) -> dict:
     area_m2 = float(config["basin_area_km2"]) * 1_000_000.0
     excess_volumes_m3 = [depth_mm * area_m2 / 1000.0 for depth_mm in excess_depths]
     kernel = triangular_kernel(float(config["routing_lag_hours"]), float(config["routing_base_hours"]))
-    routed_m3s = [0.0] * forecast_hours
+    output_hours = forecast_hours + len(kernel) - 1; routed_m3s = [0.0] * output_hours; stamps.extend(now + timedelta(hours=i) for i in range(forecast_hours, output_hours)); rain.extend([0.0] * (output_hours - forecast_hours)); excess_depths.extend([0.0] * (output_hours - forecast_hours))
     for input_hour, volume in enumerate(excess_volumes_m3):
         for offset, fraction in enumerate(kernel):
             output_hour = input_hour + offset
-            if output_hour < forecast_hours:
+            if output_hour < output_hours:
                 routed_m3s[output_hour] += volume * fraction / 3600.0
 
     baseflow = float(config["initial_baseflow_m3s"])
