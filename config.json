@@ -2,7 +2,7 @@
   "name": "Subcuenca Río Colorado–Maipo",
   "forecast_hours": 24,
   "basin_area_km2": 500.0,
-  "curve_number": 75.0,
+  "curve_number": 95.0,
   "initial_baseflow_m3s": 10.0,
   "routing_lag_hours": 4.0,
   "routing_base_hours": 12.0,
