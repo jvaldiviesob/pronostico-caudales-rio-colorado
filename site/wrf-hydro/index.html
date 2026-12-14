@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Mapas, hidrogramas y series de las simulaciones WRF-Hydro en la subcuenca del Río Colorado–Maipo.">
+  <title>Resultados WRF-Hydro | Río Colorado–Maipo</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f2f5ef; color: #21392e; font: 1rem/1.55 system-ui, sans-serif; }
+    main { width: min(72rem, 100% - 2rem); margin: auto; padding: 2rem 0 4rem; }
+    header { padding: 2rem 0 1rem; }
+    h1 { font-size: clamp(2.3rem, 6vw, 4rem); line-height: 1.05; margin: .25em 0; }
+    h2 { border-bottom: 1px solid #bbc9bf; padding-bottom: .4rem; margin-top: 2.5rem; }
+    h3 { margin: 0 0 .75rem; }
+    a { color: #136342; text-underline-offset: .18em; }
+    a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 1rem; }
+    article { background: #fff; border: 1px solid #d1dcd4; border-radius: .8rem; padding: clamp(.8rem, 2vw, 1.4rem); }
+    img, video { display: block; width: 100%; height: auto; border-radius: .35rem; }
+    ul { padding-left: 1.3rem; }
+    li + li { margin-top: .35rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <a href="../">← Pronóstico de caudales</a>
+    <header>
+      <h1>Resultados WRF-Hydro</h1>
+      <p>Subcuenca del Río Colorado–Maipo · Simulaciones con precipitación impuesta.</p>
+    </header>
+
+    <section aria-labelledby="malla-100">
+      <h2 id="malla-100">Malla de 100 m · 60 mm en 11 h</h2>
+      <p>Corrida preliminar con máximo de lluvia en el centro del evento. El punto del hidrograma se ubica en el Río Colorado antes de la confluencia con el Maipo.</p>
+      <div class="grid">
+        <article>
+          <h3>Precipitación y caudal en esteros</h3>
+          <video controls playsinline preload="none" poster="100m/mapa.png" aria-label="Animación de precipitación y caudal en esteros">
+            <source src="100m/animacion.mp4" type="video/mp4">
+          </video>
+          <p><a href="100m/animacion.mp4" download>Descargar animación (MP4)</a></p>
+        </article>
+        <article>
+          <h3>Hidrograma del Río Colorado</h3>
+          <a href="100m/caudal.png"><img src="100m/caudal.png" alt="Caudal simulado del Río Colorado antes de la confluencia con el Maipo"></a>
+          <p><a href="100m/caudal.csv" download>Descargar serie de caudal (CSV)</a></p>
+        </article>
+        <article>
+          <h3>Hietograma de la subcuenca</h3>
+          <a href="100m/lluvia.png"><img src="100m/lluvia.png" loading="lazy" alt="Precipitación areal horaria y acumulada del escenario de 60 mm en 11 horas"></a>
+          <p><a href="100m/lluvia.csv" download>Descargar serie de precipitación (CSV)</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="malla-500">
+      <h2 id="malla-500">Malla de 500 m · Escenarios hipotéticos</h2>
+      <div class="grid">
+        <article>
+          <h3>Animaciones por escenario</h3>
+          <ul>
+            <li><a href="500m/20mm.gif">20 mm de lluvia uniforme (GIF)</a></li>
+            <li><a href="500m/40mm.gif">40 mm de lluvia orográfica (GIF)</a></li>
+            <li><a href="500m/60mm.gif">60 mm de lluvia orográfica (GIF)</a></li>
+            <li><a href="500m/60mm-48h.gif">60 mm de lluvia orográfica · escenario de 48 h (GIF)</a></li>
+            <li><a href="500m/60mm-72h.gif">60 mm de lluvia orográfica · escenario de 72 h (GIF)</a></li>
+          </ul>
+        </article>
+        <article>
+          <h3>Caudal · Escenario de 48 h</h3>
+          <a href="500m/caudal-48h.png"><img src="500m/caudal-48h.png" loading="lazy" alt="Hidrograma simulado del Río Colorado en el escenario de 48 horas"></a>
+          <p><a href="500m/caudal-48h.csv" download>Descargar serie de caudal (CSV)</a></p>
+        </article>
+        <article>
+          <h3>Caudal y pulsos de lluvia · Escenario de 72 h</h3>
+          <a href="500m/caudal-72h.png"><img src="500m/caudal-72h.png" loading="lazy" alt="Hidrograma simulado y pulsos de precipitación del escenario de 72 horas"></a>
+          <ul>
+            <li><a href="500m/caudal-72h.csv" download>Descargar serie de caudal (CSV)</a></li>
+            <li><a href="500m/lluvia-72h.csv" download>Descargar serie de precipitación (CSV)</a></li>
+          </ul>
+        </article>
+        <article>
+          <h3>Volumen acumulado · Escenario de 72 h</h3>
+          <a href="500m/volumen-72h.png"><img src="500m/volumen-72h.png" loading="lazy" alt="Comparación del volumen acumulado en dos puntos durante 72 horas"></a>
+          <p><a href="500m/volumen-72h.csv" download>Descargar serie de volumen (CSV)</a></p>
+        </article>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
